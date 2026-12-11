@@ -13,28 +13,39 @@ const satoshi = localFont({
   display: "swap",
 });
 
+const editorial = localFont({
+  src: [
+    { path: "../public/fonts/instrument-serif-regular.ttf", weight: "400", style: "normal" },
+    { path: "../public/fonts/instrument-serif-italic.ttf", weight: "400", style: "italic" },
+  ],
+  variable: "--font-editorial", display: "swap",
+});
+const handwritten = localFont({
+  src: "../public/fonts/caveat-regular.ttf", weight: "400", variable: "--font-handwriting", display: "swap", preload: false,
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://rpragya.github.io"),
-  title: "Pragya Rai — Full Stack Developer",
-  description: "Full stack developer in Pune, India. I build thoughtful interfaces and reliable APIs with React, Next.js, Python and Django. Explore my work and experience.",
+  title: "Pragya Rai — Software Engineer",
+  description: "Software Engineer in Pune, India. Customer-facing web products, internal business software and interactive mobile experiences. Explore Pragya Rai’s work and engineering case studies.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Pragya Rai — Full Stack Developer",
-    description: "Thoughtful interfaces. Reliable systems. Explore my selected work.",
+    title: "Pragya Rai — Software Engineer",
+    description: "Thoughtful on the surface. Engineered underneath. Web products, business systems and interactive experiences.",
     type: "website",
     locale: "en_IN",
-    images: [{ url: "/images/social-card.png", width: 1200, height: 630, alt: "Pragya Rai, full stack developer in Pune, India" }],
+    images: [{ url: "/images/social-card.png", width: 1200, height: 630, alt: "Pragya Rai, Software Engineer in Pune, India" }],
   },
   twitter: { card: "summary_large_image" },
   icons: { icon: "/icon.svg", apple: "/icon.svg" },
   robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = { themeColor: "#181818", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#101113", colorScheme: "dark" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={satoshi.variable}>
+    <html lang="en" className={`${satoshi.variable} ${editorial.variable} ${handwritten.variable}`}>
       <body>{children}</body>
     </html>
   );
