@@ -1,0 +1,168 @@
+/* Motion is progressive enhancement; native scrolling and real links stay in charge. */
+.reading-progress { position:fixed; inset:0 0 auto; height:2px; z-index:130; background:#c5b183; transform-origin:left center; pointer-events:none; }
+.ambient-motion-toggle { position:fixed; z-index:110; top:18px; right:20px; display:flex; align-items:center; gap:7px; border:1px solid #ffffff20; border-radius:30px; padding:8px 12px; background:#121016d9; backdrop-filter:blur(12px); color:#c9bdd5; font-size:.68rem; box-shadow:0 4px 18px #0004; }
+.ambient-motion-toggle:hover:not(:disabled) { background:#24202c; }
+.opening-top > .mono { padding-right:140px; }
+[data-motion-paused="true"] .ambient-loop { animation-play-state:paused !important; }
+/* The first scene is a name; the current landing sits quietly behind it. */
+.opening.opening-journey { display:block; min-height:0; height:220svh; padding:0; overflow:visible; background:#050505; }
+.opening-stage { height:100svh; min-height:730px; position:sticky; top:0; isolation:isolate; overflow:clip; perspective:1300px; }
+.opening-stage .hero-landscape { inset:-5% -4%; z-index:-2; }
+.opening-stage .hero-landscape img { opacity:.88; }
+.opening-stage .hero-vignette { background:radial-gradient(ellipse at 50% 45%,transparent 8%,#05050535 63%,#050505bb 100%),linear-gradient(0deg,#060607 1%,transparent 28%,transparent 78%,#050505b0); }
+.landing-scroll-target { position:absolute; left:0; top:100svh; width:1px; height:1px; scroll-margin-top:0; }
+.entrance-name-scene { position:absolute; inset:0; z-index:5; display:flex; align-items:center; justify-content:center; flex-direction:column; padding:110px 24px 145px; transform-origin:50% 35%; }
+.entrance-mark { width:105px; height:105px; color:#c5b9d2; margin-bottom:20px; }
+.entrance-mark svg { width:100%; height:100%; filter:drop-shadow(0 2px 12px #bba7d31c); }
+.entrance-role { font-size:.68rem; color:#c1b4ce; letter-spacing:.2em; margin-bottom:18px; }
+.entrance-name { font-family:var(--font-satoshi),Arial,sans-serif; font-size:clamp(75px,15.6vw,240px); line-height:1.05; letter-spacing:-.067em; font-weight:900; color:#e1dae8; white-space:nowrap; width:100%; text-align:center; }
+.intro-name-letter { display:inline-block; animation:name-arrive 1.1s cubic-bezier(.16,1,.3,1) both; animation-delay:calc(var(--letter-index) * 45ms); }
+@keyframes name-arrive { from { opacity:0; transform:translateY(55px) rotateX(25deg); } to { opacity:1; transform:translateY(0) rotateX(0); } }
+.entrance-note { font-size:clamp(22px,2.3vw,34px); color:#c8b4d8; margin-top:19px; }
+.entrance-enter { display:flex; align-items:center; gap:15px; color:#c1b3cd; font-size:.75rem; margin-top:35px; padding:10px 4px; border-bottom:1px solid #ffffff24; }
+.entrance-enter svg { animation:scroll-invitation 2.8s ease-in-out infinite; }
+@keyframes scroll-invitation { 0%,100% { transform:translateY(0); } 50% { transform:translateY(5px); } }
+.opening-stage .opening-title { position:absolute; inset:0; max-width:none; display:flex; align-items:center; justify-content:center; flex-direction:column; padding:145px 24px 145px; z-index:3; transform-origin:center; }
+.opening-stage .opening-title .opening-statement { font-family:var(--font-satoshi),Arial,sans-serif; font-size:clamp(54px,6.6vw,112px); line-height:1.02; font-weight:700; letter-spacing:-.055em; }
+.ambient-ui { position:absolute; z-index:1; padding:18px; border:1px solid #b6a1ce1a; background:#0b0b0e55; box-shadow:0 20px 55px #0005; border-radius:13px; opacity:.4; pointer-events:none; }
+.ambient-ui-left { left:7%; bottom:20%; width:210px; transform:rotate(-8deg); }
+.ambient-ui-left .mono { font-size:.45rem; color:#9c8aaa; }
+.ambient-ui-left > div { display:flex; gap:10px; margin:20px 0; }
+.ambient-ui-left i { width:42px; height:24px; border:1px solid #9f8ab12a; border-radius:5px; background:#b6a1ce05; }
+.ambient-ui-left > span:last-child { font-family:var(--serif); font-size:1.2rem; color:#b9a5c9; }
+.ambient-ui-right { right:7%; top:24%; width:155px; transform:rotate(10deg); display:flex; align-items:center; gap:12px; }
+.ambient-ui-right svg { width:37px; height:37px; color:#9584a8; flex-shrink:0; }
+.ambient-ui-right .mono { font-size:.43rem; color:#ac99bc; letter-spacing:.04em; }
+.opening-stage .opening-bottom { z-index:6; }
+/* Independent leaf silhouettes add depth to the existing photographed garden. */
+.garden-atmosphere { position:absolute; inset:0; z-index:2; pointer-events:none; overflow:hidden; }
+.garden-atmosphere[data-running="false"] .ambient-loop { animation-play-state:paused; }
+.garden-frond { position:absolute; width:clamp(130px,19vw,320px); transform-origin:50% 100%; opacity:.62; animation:leaf-breeze var(--breeze-duration,12s) ease-in-out infinite; animation-delay:var(--breeze-delay,0s); }
+.garden-frond svg { display:block; width:100%; height:auto; }
+.frond-0 { left:-6%; bottom:-19%; --rest-angle:29deg; filter:blur(.4px); }
+.frond-1 { left:-7%; top:-17%; --rest-angle:142deg; opacity:.45; }
+.frond-2 { right:-6%; bottom:-24%; --rest-angle:-32deg; }
+.frond-3 { right:-8%; top:-22%; --rest-angle:210deg; opacity:.42; }
+.frond-4 { left:17%; bottom:-40%; width:clamp(100px,12vw,200px); --rest-angle:10deg; opacity:.35; }
+.frond-5 { right:14%; bottom:-44%; width:clamp(120px,15vw,240px); --rest-angle:-15deg; opacity:.36; }
+@keyframes leaf-breeze { 0%,100% { transform:rotate(calc(var(--rest-angle) - 2deg)) translateX(-3px); } 50% { transform:rotate(calc(var(--rest-angle) + 3deg)) translateX(5px); } }
+.butterfly-flight { position:absolute; width:37px; height:30px; opacity:.8; animation:butterfly-flight var(--flight-duration,25s) ease-in-out infinite; animation-delay:var(--flight-delay,0s); }
+.butterfly-flight svg { width:100%; height:100%; overflow:visible; filter:drop-shadow(0 2px 4px #0008); }
+.butterfly-1 { width:25px; opacity:.5; }
+.butterfly-2 { width:28px; }
+.butterfly-3 { width:45px; filter:blur(.4px); opacity:.7; }
+.butterfly-4 { width:20px; opacity:.5; }
+@keyframes butterfly-flight { 0%,100% { transform:translate3d(0,0,0) rotate(-14deg); } 25% { transform:translate3d(calc(var(--flight-direction) * 17vw),-9vh,0) rotate(13deg); } 50% { transform:translate3d(calc(var(--flight-direction) * 27vw),4vh,0) rotate(-9deg); } 75% { transform:translate3d(calc(var(--flight-direction) * 9vw),13vh,0) rotate(18deg); } }
+.butterfly-wing { transform-box:fill-box; animation:wingbeat .46s ease-in-out infinite alternate; }
+.butterfly-wing-left { transform-origin:right center; }
+.butterfly-wing-right { transform-origin:left center; animation-delay:-.1s; }
+@keyframes wingbeat { from { transform:perspective(80px) rotateY(-12deg); } to { transform:perspective(80px) rotateY(72deg); } }
+.garden-mote { position:absolute; width:2px; height:2px; border-radius:50%; background:#d5c080; box-shadow:0 0 7px #e1c16a66; animation:mote-drift 8s ease-in-out infinite; opacity:.5; }
+@keyframes mote-drift { 0%,100% { transform:translate(0,0); opacity:.12; } 50% { transform:translate(13px,-22px); opacity:.65; } }
+/* A real native walnut cursor, with a non-interactive spring-following companion. */
+@media(hover:hover) and (pointer:fine) {
+  body.has-woodland-cursor,body.has-woodland-cursor :is(a,button,[role="button"]) { cursor:url('/cursors/walnut.svg') 16 16,auto; }
+}
+.woodland-follower { position:fixed; top:0; left:0; width:84px; height:70px; z-index:200; pointer-events:none; filter:drop-shadow(0 4px 5px #0008); }
+.woodland-follower svg { width:84px; height:70px; }
+.squirrel-tail { transform-origin:49px 60px; animation:tail-swish 1.4s ease-in-out infinite; }
+@keyframes tail-swish { 0%,100% { transform:rotate(-4deg); } 50% { transform:rotate(5deg); } }
+.woodland-follower.is-chasing .squirrel-body { transform-origin:60px 73px; animation:squirrel-bound .28s ease-in-out infinite alternate; }
+@keyframes squirrel-bound { from { transform:translateY(0) rotate(-2deg); } to { transform:translateY(-3px) rotate(2deg); } }
+[data-motion-paused="true"] .woodland-follower { display:none; }
+/* Actual two-sided page rotation around the book spine. */
+.engineering-notebook { transform-style:preserve-3d; touch-action:pan-y; }
+.turning-sheet { position:absolute; top:25px; bottom:25px; width:calc(50% - 25px); z-index:4; transform-style:preserve-3d; pointer-events:none; }
+.turn-forward { left:50%; transform-origin:left center; }
+.turn-backward { right:50%; transform-origin:right center; }
+.sheet-face { position:absolute; inset:0; backface-visibility:hidden; background:#f1eee6; overflow:hidden; box-shadow:0 8px 24px #27201a3d; }
+.sheet-front { transform:rotateY(0deg); }
+.sheet-back { transform:rotateY(180deg); }
+.sheet-face > .journal-page { height:100%; min-height:100%; border:0; }
+.sheet-face::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg,#4c3d2424,transparent 20%,transparent 75%,#fff8); }
+.journal-read-note { font-size:.7rem; color:#425c7d; }
+.book-corner { position:absolute; width:38px; height:38px; bottom:30px; border:1px solid #82748e45; border-radius:50%; z-index:6; background:#e2dccdcd; color:#5f4c79; font-family:var(--serif); font-size:2.1rem; line-height:1; display:grid; place-items:center; transition:transform .2s,box-shadow .2s; }
+.book-corner:not(:disabled):hover { transform:translateY(-3px) rotate(5deg); box-shadow:0 4px 10px #3b30432b; }
+.book-corner:disabled { opacity:.15; }
+.corner-previous { left:31px; }
+.corner-next { right:31px; }
+.journal-footnote { padding-bottom:20px; }
+/* Coordinates are generated from actual node bounds; yellow comets travel those paths. */
+.measured-connections { inset:0; width:100%; height:100%; top:0; overflow:visible; }
+.connection-base { fill:none; stroke:#b5a1ce26; stroke-width:1.2; stroke-dasharray:3 5; }
+.connection-current,.connection-particle { fill:none; stroke:#e0c35d; stroke-linecap:round; stroke-width:1.8; stroke-dasharray:7 93; animation:yellow-current var(--flow-duration,4s) linear infinite; animation-delay:var(--flow-delay,0s); filter:drop-shadow(0 0 3px #e0c35d45); }
+.connection-particle { stroke:#f4df8f; stroke-width:2.8; stroke-dasharray:.8 99.2; }
+@keyframes yellow-current { from { stroke-dashoffset:100; } to { stroke-dashoffset:0; } }
+.measured-connections[data-flow-running="false"] .ambient-loop { animation-play-state:paused; }
+.tech-flow-caption { margin-top:17px; color:#93859e; font-size:.85rem; }
+.orbit-tech-position { position:absolute; transform:translate(-50%,-50%); z-index:2; }
+.orbit-tech-position:hover { z-index:5; }
+.dock-icon { transition:transform .3s cubic-bezier(.16,1,.3,1),background .2s,color .2s; }
+.dock-links a:hover .dock-icon { transform:translateY(-4px) scale(1.12); }
+@media(min-width:761px) and (max-width:1000px) {
+  .orbit-tech-position { position:static; transform:none; }
+  .orbit-tech-position .tech-node { width:100%; }
+}
+@media(max-width:760px) {
+  .opening.opening-journey { height:220svh; padding:0; min-height:0; }
+  .opening-stage { height:100svh; min-height:620px; }
+  .opening-stage .opening-title { padding:100px 23px 140px; }
+  .opening-stage .opening-title .opening-statement { font-size:clamp(38px,8.8vw,67px); }
+  .opening-top > .mono { display:none; }
+  .entrance-name-scene { padding:105px 18px 140px; }
+  .entrance-mark { width:75px; height:75px; margin-bottom:20px; }
+  .entrance-role { font-size:.5rem; letter-spacing:.1em; }
+  .entrance-name { font-size:15.8vw; letter-spacing:-.065em; }
+  .entrance-note { font-size:1.4rem; margin-top:20px; text-align:center; }
+  .entrance-enter { font-size:.7rem; margin-top:25px; }
+  .ambient-ui-left { left:1%; bottom:14%; width:140px; padding:12px; opacity:.25; }
+  .ambient-ui-left > div { margin:13px 0; gap:5px; }
+  .ambient-ui-left i { width:27px; height:19px; }
+  .ambient-ui-left > span:last-child { font-size:1rem; }
+  .ambient-ui-left .mono { font-size:.35rem; }
+  .ambient-ui-right { right:-6%; top:16%; opacity:.25; width:130px; padding:12px; }
+  .garden-frond { width:clamp(115px,28vw,200px); }
+  .frond-0 { bottom:-11%; left:-10%; }
+  .frond-1 { top:-12%; left:-13%; }
+  .frond-2 { bottom:-15%; right:-9%; }
+  .frond-3 { top:-12%; right:-12%; }
+  .frond-4,.frond-5 { display:none; }
+  .butterfly-flight { width:25px; }
+  .butterfly-3 { width:32px; }
+  .butterfly-4 { display:none; }
+  .ambient-motion-toggle { top:20px; right:17px; width:32px; height:32px; padding:0; display:grid; place-items:center; }
+  .ambient-motion-toggle > span { display:none; }
+  .book-corner,.turning-sheet { display:none; }
+  .engineering-notebook { transform-style:flat; }
+  .orbit-tech-position { position:static; transform:none; width:100%; }
+  .orbit-tech-position .tech-node { width:100%; }
+  .showcase-visual,.showcase-copy { transform:none !important; }
+}
+@media(max-height:650px) {
+  .opening-stage { min-height:0; }
+  .entrance-name-scene { padding:75px 20px 100px; }
+  .entrance-mark { width:48px; height:48px; margin-bottom:8px; }
+  .entrance-role { font-size:.5rem; margin-bottom:10px; }
+  .entrance-name { font-size:min(13vw,135px); }
+  .entrance-note { font-size:22px; margin-top:8px; }
+  .entrance-enter { margin-top:12px; padding:8px; }
+  .opening-stage .opening-title { padding:70px 24px 110px; }
+  .opening-stage .hero-capsule { display:none; }
+  .opening-stage .opening-title .opening-statement { font-size:clamp(32px,5vw,57px); }
+  .opening-stage .opening-caption { font-size:13px; margin-top:16px; }
+  .opening-stage .hero-actions { margin-top:17px; }
+  .opening-stage .hero-actions .button { padding:10px 16px; }
+  .opening-stage .opening-bottom { display:none; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .opening.opening-journey { height:auto; }
+  .opening-stage { height:auto; min-height:0; position:relative; display:flex; flex-direction:column; }
+  .entrance-name-scene { order:0; position:relative; min-height:100svh; transform:none !important; opacity:1 !important; }
+  .opening-stage .opening-title { order:1; position:relative; min-height:100svh; transform:none !important; opacity:1 !important; filter:none !important; }
+  .landing-scroll-target { top:0; }
+  .garden-atmosphere,.woodland-follower,.turning-sheet { display:none !important; }
+  .intro-name-letter { transform:none !important; opacity:1 !important; }
+  .connection-current,.connection-particle { display:none; }
+  .showcase-visual,.showcase-copy { transform:none !important; }
+  .opening-top { z-index:7; }
+}

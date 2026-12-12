@@ -9,6 +9,8 @@ import ProjectGallery from "./project-gallery";
 import EngineeringNotebook from "./engineering-notebook";
 import PRMark from "./pr-mark";
 import SkillsLandscape from "./skills-landscape";
+import { PortfolioMotionProvider, MotionControls, ScrollChoreography } from "./motion-settings";
+import WoodlandCursor from "./woodland-cursor";
 
 function Overview() {
   return <section className="section overview-section" id="overview" aria-labelledby="overview-title"><span id="about" className="anchor-target" />
@@ -45,5 +47,5 @@ function Contact() {
 }
 
 export default function Portfolio() {
-  return <MotionConfig reducedMotion="user"><LazyMotion features={domAnimation} strict><a className="skip-link" href="#main">Skip opening and go to content</a><Opening /><main id="main" tabIndex={-1}><Overview /><Experience /><Work /><Skills /><AppliedAI /></main><Contact /></LazyMotion></MotionConfig>;
+  return <PortfolioMotionProvider><MotionConfig reducedMotion="user"><LazyMotion features={domAnimation} strict><a className="skip-link" href="#main">Skip opening and go to content</a><MotionControls /><WoodlandCursor /><ScrollChoreography /><Opening /><main id="main" tabIndex={-1}><Overview /><Experience /><Work /><Skills /><AppliedAI /></main><Contact /></LazyMotion></MotionConfig></PortfolioMotionProvider>;
 }

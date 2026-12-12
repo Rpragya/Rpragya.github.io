@@ -45,10 +45,10 @@ em { font-family:var(--serif); font-weight:400; }
 .hero-capsule { display:inline-flex; align-items:center; gap:11px; border:1px solid #ffffff25; border-radius:30px; padding:8px 15px; background:#15141790; font-size:.65rem; color:#cbc7d0; letter-spacing:.06em; margin-bottom:32px; }
 .capsule-dot { width:5px; height:5px; background:#cbc0db; border-radius:50%; }
 .capsule-divider { height:14px; border-left:1px solid #ffffff24; }
-.opening-title h1 { font-size:clamp(54px,6.6vw,112px); line-height:1.02; font-weight:700; letter-spacing:-.055em; }
-.opening-title h1 > span { display:block; }
+.opening-title .opening-statement { font-size:clamp(54px,6.6vw,112px); line-height:1.02; font-weight:700; letter-spacing:-.055em; }
+.opening-title .opening-statement > span { display:block; }
 .silver-text { color:#a6a2ae; }
-.opening-title h1 > em { display:block; font-size:1.13em; line-height:1.1; letter-spacing:-.025em; color:#d2cdd6; margin-top:9px; }
+.opening-title .opening-statement > em { display:block; font-size:1.13em; line-height:1.1; letter-spacing:-.025em; color:#d2cdd6; margin-top:9px; }
 .opening-caption { font-size:clamp(16px,1.25vw,20px); line-height:1.8; color:#b7b3bd; margin-top:43px; }
 .opening-caption strong { color:#e4e0e8; font-weight:500; }
 .hero-actions { display:flex; justify-content:center; align-items:center; gap:27px; margin-top:40px; }
@@ -362,8 +362,8 @@ h2 em { color:#bca5d3; }
   .opening-signature { font-size:.75rem; gap:7px; }
   .opening-signature svg { width:30px; height:30px; }
   .hero-capsule { font-size:.48rem; padding:8px 11px; gap:8px; margin-bottom:28px; }
-  .opening-title h1 { font-size:clamp(40px,8.8vw,67px); letter-spacing:-.05em; }
-  .opening-title h1 > em { font-size:1.28em; letter-spacing:-.025em; margin-top:13px; }
+  .opening-title .opening-statement { font-size:clamp(40px,8.8vw,67px); letter-spacing:-.05em; }
+  .opening-title .opening-statement > em { font-size:1.28em; letter-spacing:-.025em; margin-top:13px; }
   .opening-caption { font-size:.9rem; line-height:1.8; margin-top:33px; }
   .hero-actions { gap:20px; margin-top:30px; flex-wrap:wrap; }
   .hero-actions .button { font-size:.8rem; padding:13px 22px; }
@@ -521,7 +521,7 @@ h2 em { color:#bca5d3; }
   .dock-brand { display:none; }
   .dock-links { gap:3px; }
   .dock-links a { min-width:42px; }
-  .opening-title h1 { font-size:37px; }
+  .opening-title .opening-statement { font-size:37px; }
   .hero-capsule { font-size:.43rem; }
   .hero-actions { gap:17px; }
   .hero-actions .button { padding-inline:17px; }

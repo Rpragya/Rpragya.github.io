@@ -13,6 +13,7 @@ Open http://localhost:3000. Production checks:
 
 ```sh
 npm run typecheck
+npm run test:motion
 npm run build
 npm run verify
 ```
@@ -21,12 +22,24 @@ The site exports to `out/`. Four shareable case studies are available at `/work/
 
 ## Visual structure and interactions
 
-- Full-screen hero with original generated night-garden artwork, a sans/serif headline, Pragya’s introduction, custom PR mark and scroll-driven text/background parallax. Explore Portfolio or Enter from the opening moves to the overview. Scrolling remains native.
+- A name-first entrance over the tropical night garden. Scrolling, Enter, or the entrance link zooms the large PRAGYA RAI wordmark and PR logo away, revealing the existing landing UI behind them. The name and the interface follow different scroll timelines; the background travels more slowly. Scrolling stays native, with a skip-opening link.
 - A fixed bottom dock with icons, visible labels, active-section indication and keyboard focus styles. It stays reachable on desktop and mobile.
-- An engineering journal with a stitched dark cover, warm ruled paper, metallic binder rings, clipped workflow notes and résumé-supported metrics. Desktop has three keyboard-operable tabs and Previous/Next controls; mobile shows all chapters as stacked pages. Arrow keys, Home and End navigate desktop tabs. Page motion stops for reduced-motion preferences.
+- An engineering journal with a stitched dark cover, warm ruled paper, metallic binder rings, clipped workflow notes and résumé-supported metrics. Desktop has three keyboard-operable tabs and Previous/Next controls; mobile shows all chapters as stacked pages. Arrow keys, Home and End navigate desktop tabs. Chapter changes physically turn a two-sided sheet around the spine. Tabs, page corners, Previous/Next, panel arrow keys, and horizontal touch swipes on larger tablets trigger the turn. Rapid turns are guarded until the current sheet settles. Page motion stops for reduced-motion preferences.
 - Large project posters beside detailed ownership notes, technical decisions, technology badges and case-study/demo/source links. The default showcase exposes all projects. An optional 3D ring retains manual Pause/Resume, previous/next controls, pointer/focus pause and visibility-aware rotation. Mobile and reduced-motion visitors receive the complete static showcase.
-- An elliptical technology constellation, connected stack map and direct links from each technology to work evidence. Both diagrams become readable grids on mobile; no required information depends on motion.
+- A scroll-driven elliptical technology constellation and a measured stack map. Connection endpoints are calculated from the real card borders using ResizeObserver, including font-load and responsive reflow changes. Yellow comets and particles travel each curve. Both diagrams become readable grids on mobile; no required information depends on motion.
 - A clearly Planned AI library assistant concept, education/certifications, direct contact links and a large closing PRAGYA RAI wordmark.
+
+## Motion system
+
+`components/motion-settings.tsx` controls reduced-motion preferences, an explicit Pause/Resume Ambient Motion button, scroll progress and viewport-triggered heading/content reveals. Pausing stops the foliage, butterflies, cursor companion, particle loops and automatic project ring rotation. Scroll-linked transforms remain user-controlled. Offscreen garden and tech-flow animations pause; no scroll interception or canvas render loop is used.
+
+`components/garden-atmosphere.tsx` adds independently moving tropical leaves, flapping butterflies and a few floating garden motes over the existing background. These are original inline SVG illustrations. The native walnut cursor is `public/cursors/walnut.svg`; `components/woodland-cursor.tsx` adds a small SVG squirrel that follows with a damped spring, faces the travel direction and bounds as the mouse moves. The companion never captures pointer events, stays within the viewport, and is disabled for coarse/touch input, reduced motion, hidden pages and paused ambient motion. Text fields retain their ordinary cursor behavior.
+
+The supplied December 12 video was inspected for the technology-card ellipse and the flowing yellow connections visible near 16–20 seconds. It does not show the book. The book turn is implemented from the requested interaction rather than attributed to the recording.
+
+`lib/motion-geometry.ts` is independently tested for border alignment, translation/scroll invariance, responsive vertical connections, reverse connections, resizing and hidden nodes. Run `npm run test:motion` with Node 22.18+ or Node 24. No test dependency is required. The build workflow also runs these tests and export verification.
+
+Reduced motion presents the name and landing in ordinary document flow, stops ambient animation, uses immediate chapter changes and keeps all content and links available. Mobile keeps the readable stacked notebook and grid-based skill layouts.
 
 ## Content and assets
 

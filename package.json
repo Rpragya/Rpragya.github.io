@@ -2,7 +2,7 @@
   "name": "pragya-rai-portfolio",
   "version": "1.0.0",
   "private": true,
-  "scripts": { "dev": "next dev --webpack --hostname 0.0.0.0", "build": "next build --webpack", "typecheck": "tsc --noEmit", "verify": "node scripts/verify-export.mjs" },
+  "scripts": { "dev": "next dev --webpack --hostname 0.0.0.0", "build": "next build --webpack", "typecheck": "tsc --noEmit", "verify": "node scripts/verify-export.mjs", "test:motion": "node --experimental-strip-types --test tests/motion-geometry.test.mjs" },
   "dependencies": { "next": "16.5.0", "react": "19.2.4", "react-dom": "19.2.4", "framer-motion": "15.0.1", "lucide-react": "^0.577.0" },
   "devDependencies": { "@tailwindcss/postcss": "4.3.5", "tailwindcss": "4.3.5", "typescript": "^5.9.3", "@types/node": "^24.0.0", "@types/react": "^19.2.0", "@types/react-dom": "^19.2.0" }
 }

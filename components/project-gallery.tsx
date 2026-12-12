@@ -7,6 +7,7 @@ import { ChevronLeft, ChevronRight, LayoutList, Orbit, Pause, Play } from "lucid
 import { projects, type Project } from "@/lib/content";
 import ProjectPreview from "./project-preview";
 import ProjectShowcase from "./project-showcase";
+import { usePortfolioMotion } from "./motion-settings";
 
 function OrbitCard({ project, index, depth, progress, reduce, select, pause }: { project: Project; index: number; depth: MotionValue<number>; progress: MotionValue<number>; reduce: boolean; select: (angle: number) => void; pause: () => void }) {
   const turn = useTransform(progress, [0, .3, 1], [reduce ? index * 90 : 0, reduce ? index * 90 : index * 8, index * 90]);
@@ -22,6 +23,7 @@ export default function ProjectGallery() {
   const ref = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
+  const { ambientEnabled } = usePortfolioMotion();
   const inView = useInView(ringRef, { margin: "100px" });
   const [view, setView] = useState<"ring" | "list">("list");
   const [paused, setPaused] = useState(false);
@@ -33,7 +35,7 @@ export default function ProjectGallery() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 25%"] });
   const depth = useTransform(scrollYProgress, [0, .35, 1], [reduce ? 330 : 0, reduce ? 330 : 40, 330]);
   const listView = view === "list" || Boolean(reduce) || mobile;
-  const running = !paused && !engaged && !focusWithin && !pageHidden && inView && !listView;
+  const running = ambientEnabled && !paused && !engaged && !focusWithin && !pageHidden && inView && !listView;
   useAnimationFrame((_, delta) => { if (running) rotation.set(rotation.get() - Math.min(delta, 50) * .0035); });
   useEffect(() => {
     const media = window.matchMedia("(max-width: 760px)");
