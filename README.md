@@ -25,15 +25,15 @@ The site exports to `out/`. Four shareable case studies are available at `/work/
 - A name-first entrance over the tropical night garden. Scrolling, Enter, or the entrance link zooms the large PRAGYA RAI wordmark and PR logo away, revealing the existing landing UI behind them. The name and the interface follow different scroll timelines; the background travels more slowly. Scrolling stays native, with a skip-opening link.
 - A fixed bottom dock with icons, visible labels, active-section indication and keyboard focus styles. It stays reachable on desktop and mobile.
 - An engineering journal with a stitched dark cover, warm ruled paper, metallic binder rings, clipped workflow notes and résumé-supported metrics. Desktop has three keyboard-operable tabs and Previous/Next controls; mobile shows all chapters as stacked pages. Arrow keys, Home and End navigate desktop tabs. Chapter changes physically turn a two-sided sheet around the spine. Tabs, page corners, Previous/Next, panel arrow keys, and horizontal touch swipes on larger tablets trigger the turn. Rapid turns are guarded until the current sheet settles. Page motion stops for reduced-motion preferences.
-- Large project posters beside detailed ownership notes, technical decisions, technology badges and case-study/demo/source links. The default showcase exposes all projects. An optional 3D ring retains manual Pause/Resume, previous/next controls, pointer/focus pause and visibility-aware rotation. Mobile and reduced-motion visitors receive the complete static showcase.
-- A scroll-driven elliptical technology constellation and a measured stack map. Connection endpoints are calculated from the real card borders using ResizeObserver, including font-load and responsive reflow changes. Yellow comets and particles travel each curve. Both diagrams become readable grids on mobile; no required information depends on motion.
-- A clearly Planned AI library assistant concept, education/certifications, direct contact links and a large closing PRAGYA RAI wordmark.
+- Large project posters beside detailed ownership notes, technical decisions, technology badges and case-study/demo/source links. In the default showcase, the outgoing project shrinks as its copy scrolls up and the following poster grows into view. An optional 3D ring retains manual Pause/Resume, previous/next controls, pointer/focus pause and visibility-aware rotation. Mobile and reduced-motion visitors receive the complete static showcase.
+- A pinned, scroll-driven technology orbit turns upright, tilts toward a horizontal plane and recedes as the stack map and its heading appear in the same pinned viewport. Connection endpoints are calculated from the real card borders using ResizeObserver, including font-load and responsive reflow changes. Yellow comets and particles travel each curve. The scenes use readable grids on mobile and ordinary document flow when motion is reduced or the viewport is too short; no required information depends on motion.
+- A clearly Planned AI library assistant concept, education/certifications, direct contact links and a book-style contact form.
 
 ## Motion system
 
-`components/motion-settings.tsx` controls reduced-motion preferences, an explicit Pause/Resume Ambient Motion button, scroll progress and viewport-triggered heading/content reveals. Pausing stops the foliage, butterflies, cursor companion, particle loops and automatic project ring rotation. Scroll-linked transforms remain user-controlled. Offscreen garden and tech-flow animations pause; no scroll interception or canvas render loop is used.
+`components/motion-settings.tsx` controls reduced-motion preferences, an explicit Pause/Resume Ambient Motion button, scroll progress and viewport-triggered heading/content reveals. Pausing stops the foliage, cursor companion, particle loops and automatic project ring rotation. The project and skill transitions also settle into static layouts when paused. Offscreen garden and tech-flow animations pause; no scroll interception or canvas render loop is used.
 
-`components/garden-atmosphere.tsx` adds independently moving tropical leaves, flapping butterflies and a few floating garden motes over the existing background. These are original inline SVG illustrations. The native walnut cursor is `public/cursors/walnut.svg`; `components/woodland-cursor.tsx` adds a small SVG squirrel that follows with a damped spring, faces the travel direction and bounds as the mouse moves. The companion never captures pointer events, stays within the viewport, and is disabled for coarse/touch input, reduced motion, hidden pages and paused ambient motion. Text fields retain their ordinary cursor behavior.
+The garden has moving fronds and glowing motes. The name and short intro share a realistic bronze-ball pointer and spring-following squirrel. The rest of the page uses a circuit pointer. Touch devices, reduced-motion visitors and users who pause ambient motion retain their system pointer.
 
 The supplied December 12 video was inspected for the technology-card ellipse and the flowing yellow connections visible near 16–20 seconds. It does not show the book. The book turn is implemented from the requested interaction rather than attributed to the recording.
 
@@ -57,10 +57,23 @@ Blurb Books is correctly described as a React/JavaScript/Vite frontend with an i
 
 MAP and Mirana App show sanitized architecture and interaction diagrams. No internal endpoints, proprietary game screens, production payloads or customer data are exposed. Metrics come from the supplied résumé. Medi-Connect is retained as additional work without an invented public URL.
 
+## Contact delivery
+
+The contact form prepares an email draft addressed to `pragyarai.work@gmail.com` by default. Visitors send the draft from their mail app. The footer also links directly to email, LinkedIn, GitHub and the résumé.
+
+To receive form submissions by email without relying on a visitor’s mail app:
+
+1. Create a Formspree form and configure email notifications to the portfolio inbox. Complete recipient verification in Formspree.
+2. For local testing, put `NEXT_PUBLIC_CONTACT_FORM_ID=<form-id>` in `.env.local` and restart Next.js. Use the ID from the end of the form endpoint URL.
+3. For GitHub Pages, create a repository Actions **variable** named `NEXT_PUBLIC_CONTACT_FORM_ID` and run the existing deploy workflow. For Vercel, set the same environment variable and rebuild. The public form ID is embedded at build time.
+4. Submit a test message from the deployed site and confirm it reaches the inbox.
+
+The form reports success after Formspree accepts the submission, and offers an email draft if the request fails. [Formspree setup guide](https://help.formspree.io/articles/building-your-form/submit-forms-with-javascript-ajax)
+
 ## Verification and hosting
 
 `npm run verify` checks homepage section targets, unique IDs, in-page links, all case-study routes, asset references, tab/panel relationships, carousel controls, contact/project links, résumé availability, content disclosures, canonical URLs and sitemap entries.
 
 The GitHub Actions workflow deploys `out/` on pushes to `main` or `master`. Set repository Settings → Pages → Source to GitHub Actions. Vercel can import it as a Next.js project. Update the canonical URL in `app/layout.tsx`, `app/sitemap.ts` and `app/robots.ts` if the site domain changes.
 
-No browser surface was available in the implementation session. Production compilation, TypeScript, export and HTTP integrity checks are automated; desktop/mobile visual and runtime keyboard checks still need an actual browser. No staging, commit or deployment is performed as part of this redesign.
+The export checks run in CI. Use a browser to preview the scroll choreography and contact dialog before deploying changes.

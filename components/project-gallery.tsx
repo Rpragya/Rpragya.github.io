@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { m, useAnimationFrame, useInView, useMotionValue, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { m, useAnimationFrame, useInView, useMotionValue, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { ChevronLeft, ChevronRight, LayoutList, Orbit, Pause, Play } from "lucide-react";
 import { projects, type Project } from "@/lib/content";
 import ProjectPreview from "./project-preview";
@@ -22,8 +22,7 @@ function OrbitCard({ project, index, depth, progress, reduce, select, pause }: {
 export default function ProjectGallery() {
   const ref = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  const { ambientEnabled } = usePortfolioMotion();
+  const { reduced: reduce, ambientEnabled } = usePortfolioMotion();
   const inView = useInView(ringRef, { margin: "100px" });
   const [view, setView] = useState<"ring" | "list">("list");
   const [paused, setPaused] = useState(false);

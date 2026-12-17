@@ -7,7 +7,7 @@ import { usePortfolioMotion } from "./motion-settings";
 const connections = [
   ["React", "TypeScript"], ["React", "JavaScript"], ["Next.js", "TypeScript"], ["Tailwind CSS", "JavaScript"], ["Figma", "TypeScript"],
   ["TypeScript", "Django REST"], ["JavaScript", "Phaser"], ["JavaScript", "WebView"], ["Python", "Django REST"], ["Python", "PostgreSQL"],
-  ["Django REST", "Postman"], ["PostgreSQL", "Docker"], ["Phaser", "Git"], ["WebView", "Git"],
+  ["Django REST", "Postman"], ["PostgreSQL", "Docker"], ["Phaser", "Git"], ["WebView", "Git"], ["Vite", "JavaScript"],
 ];
 
 export default function TechConnections({ container }: { container: RefObject<HTMLDivElement | null> }) {

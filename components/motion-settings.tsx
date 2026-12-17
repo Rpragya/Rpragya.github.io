@@ -1,14 +1,27 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { useReducedMotion, useScroll, useSpring, m } from "framer-motion";
+import { createContext, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useScroll, useSpring, m } from "framer-motion";
 import { Pause, Play } from "lucide-react";
 
 const MotionSettings = createContext({ paused: false, reduced: false, ambientEnabled: true, toggle: () => {} });
 export function usePortfolioMotion() { return useContext(MotionSettings); }
 
+const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
+function subscribeToMotionPreference(update: () => void) {
+  const media = window.matchMedia(reducedMotionQuery);
+  media.addEventListener("change", update);
+  return () => media.removeEventListener("change", update);
+}
+function readMotionPreference() {
+  return window.matchMedia(reducedMotionQuery).matches;
+}
+function readServerMotionPreference() {
+  return false;
+}
+
 export function PortfolioMotionProvider({ children }: { children: ReactNode }) {
-  const reduced = Boolean(useReducedMotion());
+  const reduced = useSyncExternalStore(subscribeToMotionPreference, readMotionPreference, readServerMotionPreference);
   const [paused, setPaused] = useState(false);
   useEffect(() => {
     document.documentElement.dataset.motionPaused = String(paused || reduced);

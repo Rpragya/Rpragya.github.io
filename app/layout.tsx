@@ -47,7 +47,8 @@ export const viewport: Viewport = { themeColor: "#101113", colorScheme: "dark" }
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${satoshi.variable} ${editorial.variable} ${handwritten.variable}`}>
-      <body>{children}</body>
+      {/* Writing extensions can add attributes to body before React hydrates. */}
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }

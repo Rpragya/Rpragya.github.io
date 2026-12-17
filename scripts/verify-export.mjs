@@ -19,8 +19,11 @@ assert(home.includes('tech-map') && home.includes('skills-orbit'), 'Missing visu
 assert(home.includes('class="entrance-name"') && home.includes('id="landing"'), 'Missing name-first scroll entrance');
 assert(home.includes('Pause ambient motion'), 'Missing ambient motion pause control');
 assert(home.includes('Turn right page forward'), 'Missing direct page-turn interaction');
-assert(existsSync('out/cursors/walnut.svg'), 'Missing native walnut cursor asset');
-assert.equal((home.match(/data-map-node=/g) || []).length, 15, 'Missing measured technology-map anchors');
+for (const asset of ['squirrel-hd.webp', 'ball-pointer.png', 'circuit-pointer.svg']) {
+  assert(existsSync(`out/cursors/${asset}`), `Missing cursor asset: ${asset}`);
+}
+assert(home.includes('contact-book-title') && home.includes('name="message"'), 'Missing contact dialog');
+assert.equal((home.match(/data-map-node=/g) || []).length, 16, 'Missing measured technology-map anchors');
 const ids = [...home.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
 assert.equal(new Set(ids).size, ids.length, 'Duplicate homepage IDs break navigation or accessible relationships');
 for (const match of home.matchAll(/href="\/?#([^"]+)"/g)) assert(ids.includes(match[1]), `Broken homepage anchor: ${match[1]}`);

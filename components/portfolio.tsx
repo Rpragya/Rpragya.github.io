@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { LazyMotion, domAnimation, MotionConfig } from "framer-motion";
 import { Download, Github, Linkedin, Mail } from "lucide-react";
 import { profile } from "@/lib/content";
 import Opening from "./opening";
+import ContactForm from "./contact-form";
 import ProjectGallery from "./project-gallery";
 import EngineeringNotebook from "./engineering-notebook";
 import PRMark from "./pr-mark";
@@ -29,7 +29,7 @@ function Experience() {
 }
 
 function Skills() {
-  return <section id="skills" className="section skills-section" aria-labelledby="skills-title"><div className="section-topline"><p className="mono overline">SKILLS IN PRACTICE</p></div><div className="section-title-row section-title-centered"><h2 id="skills-title">The tools behind <em>the work.</em></h2><p>Every tool connects to something I’ve built.<br />Follow the evidence.</p></div><SkillsLandscape /><div className="foundations"><p className="mono">THE FOUNDATIONS</p><div><h3>M.Sc. Computer Science</h3><p>Makhanlal Chaturvedi National University</p><span className="mono">2022 — 2024</span></div><div><h3>B.Sc. Computer Application</h3><p>Rani Durgawati Vishwavidyalaya</p><span className="mono">2018 — 2021</span></div><div><h3>MERN Stack Certification</h3><p>Full Stack Web Development</p><span className="mono">GEEKSFORGEEKS</span></div></div></section>;
+  return <section id="skills" className="section skills-section" aria-labelledby="skills-title"><SkillsLandscape /><div className="foundations"><p className="mono">THE FOUNDATIONS</p><div><h3>M.Sc. Computer Science</h3><p>Makhanlal Chaturvedi National University</p><span className="mono">2022 — 2024</span></div><div><h3>B.Sc. Computer Application</h3><p>Rani Durgawati Vishwavidyalaya</p><span className="mono">2018 — 2021</span></div><div><h3>MERN Stack Certification</h3><p>Full Stack Web Development</p><span className="mono">GEEKSFORGEEKS</span></div></div></section>;
 }
 
 function AppliedAI() {
@@ -43,7 +43,7 @@ function AppliedAI() {
 }
 
 function Contact() {
-  return <footer id="contact" className="contact-footer"><div className="section contact-intro"><div className="section-topline"><p className="mono overline">FROM AN IDEA TO SOMETHING REAL</p></div><div className="section-title-row section-title-centered"><h2>Let’s build<br /><em>something useful.</em></h2><p>A thoughtful interface. A reliable system.<br />Or the next thing you’ve been wanting to make.</p><a className="button button-silver contact-cta" href={`mailto:${profile.email}`}><Mail size={18} />Get in touch</a><a className="contact-email" href={`mailto:${profile.email}`}>{profile.email}</a></div><div className="contact-direct-links"><a href={`mailto:${profile.email}`}><Mail size={17} />Email</a><a href={profile.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin size={17} />LinkedIn</a><a href={profile.github} target="_blank" rel="noopener noreferrer"><Github size={17} />GitHub</a><a href={profile.resume} download><Download size={17} />Résumé</a></div></div><div className="name-signature"><div className="wordmark-hairlines" aria-hidden="true" /><p className="signature-name">PRAGYA RAI</p><div className="signature-meta mono"><span>PUNE, INDIA</span><span>THOUGHTFUL ON THE SURFACE. ENGINEERED UNDERNEATH.</span><a href="#home">BACK TO TOP</a><span>© {new Date().getFullYear()} PRAGYA RAI</span></div></div></footer>;
+  return <footer id="contact" className="contact-footer"><div className="section contact-intro"><div className="section-topline"><p className="mono overline">FROM AN IDEA TO SOMETHING REAL</p></div><div className="section-title-row section-title-centered"><h2>Let’s build<br /><em>something useful.</em></h2><p>A thoughtful interface. A reliable system.<br />Or the next thing you’ve been wanting to make.</p><ContactForm /><a className="contact-email" href={`mailto:${profile.email}`}>{profile.email}</a></div><div className="contact-direct-links"><a href={`mailto:${profile.email}`}><Mail size={17} />Email</a><a href={profile.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin size={17} />LinkedIn</a><a href={profile.github} target="_blank" rel="noopener noreferrer"><Github size={17} />GitHub</a><a href={profile.resume} download><Download size={17} />Résumé</a></div></div><div className="signature-meta mono"><span>PUNE, INDIA</span><span>THOUGHTFUL ON THE SURFACE. ENGINEERED UNDERNEATH.</span><a href="#home">BACK TO TOP</a><span>© {new Date().getFullYear()} PRAGYA RAI</span></div></footer>;
 }
 
 export default function Portfolio() {

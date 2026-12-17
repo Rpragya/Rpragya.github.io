@@ -46,28 +46,18 @@
 .frond-4 { left:17%; bottom:-40%; width:clamp(100px,12vw,200px); --rest-angle:10deg; opacity:.35; }
 .frond-5 { right:14%; bottom:-44%; width:clamp(120px,15vw,240px); --rest-angle:-15deg; opacity:.36; }
 @keyframes leaf-breeze { 0%,100% { transform:rotate(calc(var(--rest-angle) - 2deg)) translateX(-3px); } 50% { transform:rotate(calc(var(--rest-angle) + 3deg)) translateX(5px); } }
-.butterfly-flight { position:absolute; width:37px; height:30px; opacity:.8; animation:butterfly-flight var(--flight-duration,25s) ease-in-out infinite; animation-delay:var(--flight-delay,0s); }
-.butterfly-flight svg { width:100%; height:100%; overflow:visible; filter:drop-shadow(0 2px 4px #0008); }
-.butterfly-1 { width:25px; opacity:.5; }
-.butterfly-2 { width:28px; }
-.butterfly-3 { width:45px; filter:blur(.4px); opacity:.7; }
-.butterfly-4 { width:20px; opacity:.5; }
-@keyframes butterfly-flight { 0%,100% { transform:translate3d(0,0,0) rotate(-14deg); } 25% { transform:translate3d(calc(var(--flight-direction) * 17vw),-9vh,0) rotate(13deg); } 50% { transform:translate3d(calc(var(--flight-direction) * 27vw),4vh,0) rotate(-9deg); } 75% { transform:translate3d(calc(var(--flight-direction) * 9vw),13vh,0) rotate(18deg); } }
-.butterfly-wing { transform-box:fill-box; animation:wingbeat .46s ease-in-out infinite alternate; }
-.butterfly-wing-left { transform-origin:right center; }
-.butterfly-wing-right { transform-origin:left center; animation-delay:-.1s; }
-@keyframes wingbeat { from { transform:perspective(80px) rotateY(-12deg); } to { transform:perspective(80px) rotateY(72deg); } }
 .garden-mote { position:absolute; width:2px; height:2px; border-radius:50%; background:#d5c080; box-shadow:0 0 7px #e1c16a66; animation:mote-drift 8s ease-in-out infinite; opacity:.5; }
 @keyframes mote-drift { 0%,100% { transform:translate(0,0); opacity:.12; } 50% { transform:translate(13px,-22px); opacity:.65; } }
-/* A real native walnut cursor, with a non-interactive spring-following companion. */
-@media(hover:hover) and (pointer:fine) {
-  body.has-woodland-cursor,body.has-woodland-cursor :is(a,button,[role="button"]) { cursor:url('/cursors/walnut.svg') 16 16,auto; }
-}
-.woodland-follower { position:fixed; top:0; left:0; width:84px; height:70px; z-index:200; pointer-events:none; filter:drop-shadow(0 4px 5px #0008); }
-.woodland-follower svg { width:84px; height:70px; }
-.squirrel-tail { transform-origin:49px 60px; animation:tail-swish 1.4s ease-in-out infinite; }
-@keyframes tail-swish { 0%,100% { transform:rotate(-4deg); } 50% { transform:rotate(5deg); } }
-.woodland-follower.is-chasing .squirrel-body { transform-origin:60px 73px; animation:squirrel-bound .28s ease-in-out infinite alternate; }
+/* Native pointers keep the click target aligned with the artwork. */
+body[data-portfolio-cursor="woodland"] .opening-stage,
+body[data-portfolio-cursor="woodland"] .opening-stage :is(a,button) { cursor:url('/cursors/ball-pointer.png') 14 14,auto; }
+body[data-portfolio-cursor="tech"],body[data-portfolio-cursor="tech"] :is(a,button) { cursor:url('/cursors/circuit-pointer.svg') 3 2,auto; }
+body[data-portfolio-cursor="tech"] :is(a,button):hover { cursor:url('/cursors/circuit-pointer.svg') 3 2,pointer; }
+body[data-portfolio-cursor="tech"] :is(dialog,dialog button) { cursor:auto; }
+body[data-portfolio-cursor="tech"] dialog button:hover { cursor:pointer; }
+.woodland-follower { position:fixed; inset:0 auto auto 0; width:88px; height:64px; z-index:200; pointer-events:none; filter:drop-shadow(0 4px 5px #0008); }
+.squirrel-sprite { width:88px; height:64px; object-fit:contain; }
+.woodland-follower.is-chasing .squirrel-sprite { animation:squirrel-bound .28s ease-in-out infinite alternate; }
 @keyframes squirrel-bound { from { transform:translateY(0) rotate(-2deg); } to { transform:translateY(-3px) rotate(2deg); } }
 [data-motion-paused="true"] .woodland-follower { display:none; }
 /* Actual two-sided page rotation around the book spine. */
@@ -93,16 +83,12 @@
 .connection-current,.connection-particle { fill:none; stroke:#e0c35d; stroke-linecap:round; stroke-width:1.8; stroke-dasharray:7 93; animation:yellow-current var(--flow-duration,4s) linear infinite; animation-delay:var(--flow-delay,0s); filter:drop-shadow(0 0 3px #e0c35d45); }
 .connection-particle { stroke:#f4df8f; stroke-width:2.8; stroke-dasharray:.8 99.2; }
 @keyframes yellow-current { from { stroke-dashoffset:100; } to { stroke-dashoffset:0; } }
-.measured-connections[data-flow-running="false"] .ambient-loop { animation-play-state:paused; }
-.tech-flow-caption { margin-top:17px; color:#93859e; font-size:.85rem; }
-.orbit-tech-position { position:absolute; transform:translate(-50%,-50%); z-index:2; }
-.orbit-tech-position:hover { z-index:5; }
+.measured-connections[data-flow-running="false"] .ambient-loop,
+.skills-map-scene[inert] .connection-current,
+.skills-map-scene[inert] .connection-particle { animation-play-state:paused; }
+.orbit-tech-position { position:absolute; left:50%; top:50%; translate:-50% -50%; }
 .dock-icon { transition:transform .3s cubic-bezier(.16,1,.3,1),background .2s,color .2s; }
 .dock-links a:hover .dock-icon { transform:translateY(-4px) scale(1.12); }
-@media(min-width:761px) and (max-width:1000px) {
-  .orbit-tech-position { position:static; transform:none; }
-  .orbit-tech-position .tech-node { width:100%; }
-}
 @media(max-width:760px) {
   .opening.opening-journey { height:220svh; padding:0; min-height:0; }
   .opening-stage { height:100svh; min-height:620px; }
@@ -127,15 +113,10 @@
   .frond-2 { bottom:-15%; right:-9%; }
   .frond-3 { top:-12%; right:-12%; }
   .frond-4,.frond-5 { display:none; }
-  .butterfly-flight { width:25px; }
-  .butterfly-3 { width:32px; }
-  .butterfly-4 { display:none; }
   .ambient-motion-toggle { top:20px; right:17px; width:32px; height:32px; padding:0; display:grid; place-items:center; }
   .ambient-motion-toggle > span { display:none; }
   .book-corner,.turning-sheet { display:none; }
   .engineering-notebook { transform-style:flat; }
-  .orbit-tech-position { position:static; transform:none; width:100%; }
-  .orbit-tech-position .tech-node { width:100%; }
   .showcase-visual,.showcase-copy { transform:none !important; }
 }
 @media(max-height:650px) {
@@ -165,4 +146,50 @@
   .connection-current,.connection-particle { display:none; }
   .showcase-visual,.showcase-copy { transform:none !important; }
   .opening-top { z-index:7; }
+}
+
+/* Adjacent projects share the viewport during their scale transitions. */
+@media(min-width:761px) {
+  .project-list { gap:0; }
+  .showcase-project { min-height:96svh; padding-bottom:9svh; }
+  .showcase-visual { top:9svh; }
+  .poster-image .project-image { max-height:min(620px,55svh); }
+}
+
+/* The orbit and the stack map share the same sticky viewport. */
+.skills-journey[data-animated="true"] { height:235svh; }
+.skills-journey[data-animated="true"] .skills-stage {
+  position:sticky; top:36px; height:calc(100svh - 126px); display:grid;
+  align-items:center; isolation:isolate; overflow:clip;
+}
+.skills-journey[data-animated="true"] .skills-scene {
+  grid-area:1 / 1; min-width:0; padding:8px 0; will-change:transform,opacity;
+}
+.skills-journey[data-animated="true"] .section-title-row { margin:0 0 14px; }
+.skills-journey[data-animated="true"] .skills-orbit { height:min(56svh,580px); margin:0 auto; }
+.skills-journey[data-animated="true"] .tech-map-heading { margin:0 0 clamp(12px,3svh,35px); }
+.skills-journey[data-animated="true"] .tech-map { min-height:0; margin-bottom:0; }
+.skills-journey[data-animated="true"] .tech-map-column > .mono { margin-bottom:clamp(8px,2svh,20px); }
+.skills-journey[data-animated="true"] .tech-map-column > div { gap:clamp(6px,1.6svh,20px); padding-top:0; }
+.orbit-tech-position:focus-within,.orbit-tech-position:hover { z-index:40 !important; }
+
+.skills-journey[data-animated="false"] .skills-orbit { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; height:auto; }
+.skills-journey[data-animated="false"] .orbit-tech-position { position:static; translate:none; transform:none !important; }
+.skills-journey[data-animated="false"] .tech-node { width:100%; }
+@media(min-width:1001px) {
+  .skills-journey[data-animated="true"] .skills-orbit { container-type:size; }
+}
+@media(max-width:1000px) {
+  .skills-journey[data-animated="true"] .skills-orbit { height:auto; }
+  .orbit-tech-position { position:static; translate:none; transform:none !important; }
+  .orbit-tech-position .tech-node { width:100%; }
+}
+@media(max-width:760px) {
+  .skills-orbit,.skills-journey[data-animated="false"] .skills-orbit { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .skills-journey[data-animated="true"] .skills-orbit,
+  .skills-journey[data-animated="true"] .tech-map { gap:7px 10px; }
+  .skills-journey[data-animated="true"] .tech-node { min-height:34px; padding:4px 7px; }
+  .skills-journey[data-animated="true"] .tech-glyph { width:24px; height:24px; }
+  .skills-journey[data-animated="true"] .tech-map-column > .mono { min-height:0; }
+  .skills-journey[data-animated="true"] .tech-map-column > div { gap:5px; }
 }
